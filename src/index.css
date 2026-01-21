@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --gradient-color: linear-gradient(
+    to left,
+    rgb(0, 225, 255),
+    rgb(210, 0, 255)
+  );
+
+  --bg-gradient: linear-gradient(135deg, #f4f6f8, #dfe3e8);
+
+  --blob-cyan: radial-gradient(circle at 30% 30%, #00e5ff, transparent 50%);
+  --blob-magenta: radial-gradient(circle at 70% 70%, #ff2bd6, transparent 60%);
+  --blob-opacity: 0.25;
+
+  color-scheme: light dark;
+}
+
+.dark {
+  --bg-gradient: linear-gradient(135deg, #000000, #111111);
+  --blob-opacity: 0.3;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0px;
+  padding: 0px;
+  font-family: Roboto;
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  scroll-padding-bottom: 100px;
+}
+
+body {
+  @apply text-black  dark:text-white;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+  overflow-x: hidden;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  background: var(--bg-gradient);
+  transition:
+    background 300ms ease,
+    color 300ms ease;
+}
+
+.gradient-text {
+  background: var(--gradient-color);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--gradient-color);
+  opacity: 0.45;
+  filter: blur(16px);
+  z-index: -1;
+}
+
+.blob {
+  position: fixed;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: var(--blob-opacity);
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.blob.cyan {
+  background: var(--blob-cyan);
+  top: -180px;
+  left: -180px;
+}
+
+.blob.magenta {
+  background: var(--blob-magenta);
+  bottom: -220px;
+  right: -220px;
+}
+
+@font-face {
+  font-family: "CalSans";
+  src: url("../src/assets/fonts/CalSans-SemiBold.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../src/assets/fonts/Roboto.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Pacifico-Regular";
+  src: url("../src/assets/fonts/Pacifico-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+h1 {
+  font-size: clamp(1.25rem, 1.5vw, 3.5rem);
+  font-family: "CalSans";
+  padding-top: 5px;
+}
+h2 {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-family: "CalSans";
+  margin: 10px 0px;
+}
+
+h3 {
+  @apply text-[#E100FF] dark:text-[#00E1FF];
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+  font-family: "CalSans";
+  margin: 10px 0px;
+}
+
+strong{
+  @apply text-[#E100FF] dark:text-[#00E1FF];
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 80px;
+  gap: 10px;
+}
+
+.article {
+  @apply bg-white/50 shadow-lg shadow-gray-200/50 dark:bg-[#111]/50 dark:shadow-black/50;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.article-list {
+  list-style: disc outside;
+  padding-left: 2rem;
+  margin-left: 0;
+}
